@@ -366,7 +366,7 @@ export default {
       },
       {
         title: 'Milliseid andmeid kogume',
-        body: 'Kui täidad meie veebilehel vormi, kogume andmed, mille ise esitad: nimi, e-posti aadress, telefoninumber ja sinu sõnumi sisu. Kui tellid meie e-poest, kogume tellimuse täitmiseks sinu nime, e-posti aadressi, telefoninumbri (pakiautomaati saatmisel kohustuslik), valitud pakiautomaadi ning tellitud tooted ja hinnad. Salvestame ka, milliste müügitingimustega ja millal nõustusid. Iseteeninduse paketi ostmisel loome samade andmetega sinu iseteeninduse konto.',
+        body: 'Kui täidad meie veebilehel vormi, kogume andmed, mille ise esitad: nimi, e-posti aadress, telefoninumber ja sinu sõnumi sisu. Kui ostad meilt teenuse, kogume tellimuse täitmiseks sinu nime, e-posti aadressi, soovi korral telefoninumbri ning tellitud teenuse ja hinna. Salvestame ka, milliste müügitingimustega ja millal nõustusid. Iseteeninduse paketi ostmisel loome samade andmetega sinu iseteeninduse konto.',
       },
       {
         title: 'Milleks andmeid kasutame',
@@ -378,11 +378,11 @@ export default {
       },
       {
         title: 'Maksed ja Maksekeskus',
-        body: 'Makseid vahendab Maksekeskus AS (registrikood 12268475, kaubamärk MakeCommerce). Maksmiseks suuname sind Maksekeskuse makselehele, kus valid panga või sisestad kaardi andmed. Maksekeskus töötleb makseandmeid makse teostamiseks ja rahapesu tõkestamise nõuete täitmiseks oma privaatsustingimuste alusel (makecommerce.ee). Meie ei näe ega salvesta sinu pangakonto ega kaardi andmeid. Maksekeskusele edastame ainult summa, tellimuse viite, sinu IP-aadressi (Maksekeskus nõuab seda pettuste vältimiseks) ja makselehe keele.',
+        body: 'Oleme isikuandmete vastutav töötleja ning edastame maksete teostamiseks vajalikud isikuandmed volitatud töötleja Maksekeskus AS-ile (registrikood 12268475, Liivalaia 45, 10145 Tallinn). Maksmiseks suuname sind panga või Maksekeskuse turvalisele makselehele. Meie ei näe ega salvesta sinu pangakonto ega kaardi andmeid. Maksekeskusele edastame ainult summa, tellimuse viite, sinu IP-aadressi (Maksekeskus nõuab seda pettuste vältimiseks) ja makselehe keele.',
       },
       {
         title: 'Kellele veel andmeid edastame',
-        body: 'Tellitud kauba saatmiseks edastame Omniva-le (AS Eesti Post) saaja nime, telefoninumbri, e-posti aadressi ja valitud pakiautomaadi. Muudele kolmandatele isikutele andmeid ei edastata.',
+        body: 'Lisaks Maksekeskusele kasutame volitatud töötlejatena Google'it (e-post ja veebilehe vormid) ja Amazon Web Servicesit (server). Raamatupidamisdokumente võime näidata oma raamatupidajale. Muudele kolmandatele isikutele andmeid ei edastata ega müüda.',
       },
       {
         title: 'Kus andmeid hoiame',

@@ -366,7 +366,7 @@ export default {
       },
       {
         title: 'What data we collect',
-        body: 'When you fill in a form on our website, we collect what you give us: your name, email address, phone number and your message. When you order from our shop, we collect what is needed to fulfil the order: your name, email address, a phone number (required for delivery to a parcel machine), the parcel machine you chose, and the items and prices. We also record which terms of sale you accepted and when. Buying the self-service package creates your self-service portal account from the same details.',
+        body: 'When you fill in a form on our website, we collect what you give us: your name, email address, phone number and your message. When you buy a service from us, we collect what is needed to fulfil the order: your name, email address, optionally a phone number, and the service bought and its price. We also record which terms of sale you accepted and when. Buying the self-service package creates your self-service portal account from the same details.',
       },
       {
         title: 'How we use it',
@@ -378,11 +378,11 @@ export default {
       },
       {
         title: 'Payments and Maksekeskus',
-        body: "Payments are processed by Maksekeskus AS (registry code 12268475, trading as MakeCommerce). To pay, you are taken to Maksekeskus's payment page, where you choose your bank or enter your card details. Maksekeskus processes payment data to carry out the payment and to meet anti-money-laundering requirements, under its own privacy terms (makecommerce.ee). We never see or store your bank account or card details. We give Maksekeskus only the amount, an order reference, your IP address (which Maksekeskus requires for fraud prevention) and the language of the payment page.",
+        body: "We are the controller of your personal data and pass the personal data needed to carry out payments to our processor, Maksekeskus AS (registry code 12268475, Liivalaia 45, 10145 Tallinn). To pay, you are taken to your bank's or Maksekeskus's secure payment page. We never see or store your bank account or card details. We give Maksekeskus only the amount, an order reference, your IP address (which Maksekeskus requires for fraud prevention) and the language of the payment page.",
       },
       {
         title: 'Who else we share it with',
-        body: "To send your order, we give Omniva (AS Eesti Post) the recipient's name, phone number and email address, and the chosen parcel machine. Nobody else receives your data.",
+        body: "Besides Maksekeskus, our processors are Google (email and the website's forms) and Amazon Web Services (our server). Accounting records may be shown to our accountant. Nobody else receives your data, and we never sell it.",
       },
       {
         title: 'Where it is stored',
