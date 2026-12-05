@@ -382,7 +382,7 @@ export default {
       },
       {
         title: 'Kellele veel andmeid edastame',
-        body: 'Lisaks Maksekeskusele kasutame volitatud töötlejatena Google'it (e-post ja veebilehe vormid) ja Amazon Web Servicesit (server). Raamatupidamisdokumente võime näidata oma raamatupidajale. Muudele kolmandatele isikutele andmeid ei edastata ega müüda.',
+        body: "Lisaks Maksekeskusele kasutame volitatud töötlejatena Google'it (e-post ja veebilehe vormid) ja Amazon Web Servicesit (server). Raamatupidamisdokumente võime näidata oma raamatupidajale. Muudele kolmandatele isikutele andmeid ei edastata ega müüda.",
       },
       {
         title: 'Kus andmeid hoiame',
