@@ -98,5 +98,17 @@ export function useCatalogue() {
     return qs ? `${requestUrl}?${qs}` : requestUrl
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref }
+  /**
+   * The portal's terms of sale page. Linked from the footer at all times, not
+   * only while the shop is open: Maksekeskus checks the site for it before
+   * they switch payments on (2026-12-05). Same portal as the feed's other
+   * links, so a staging build points at the test portal.
+   */
+  function termsHref(): string {
+    const portal = shop.checkoutUrl ?? requestUrl
+    const base = portal ? new URL(portal).origin : 'https://iseteenindus.tahistadeselu.ee'
+    return `${base}/muugitingimused${lang.value === 'en' ? '?lang=en' : ''}`
+  }
+
+  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, termsHref }
 }

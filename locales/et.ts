@@ -343,6 +343,7 @@ export default {
     },
   },
   footer: {
+    termsLink: 'Müügitingimused',
     tagline: '„Elu väärib tähistamist."',
     contactLabel: 'Kontakt',
     pagesLabel: 'Leheküljed',
@@ -357,7 +358,7 @@ export default {
     },
     eyebrow: 'Privaatsus',
     title: 'Privaatsuspoliitika',
-    intro: 'Hoiame sinu andmeid hoolikalt ja kogume ainult seda, mida on vaja sinuga ühenduse võtmiseks.',
+    intro: 'Hoiame sinu andmeid hoolikalt ja kogume ainult seda, mida on vaja sinuga suhtlemiseks ja tellimuse täitmiseks.',
     sections: [
       {
         title: 'Vastutav töötleja',
@@ -365,23 +366,35 @@ export default {
       },
       {
         title: 'Milliseid andmeid kogume',
-        body: 'Kui täidad meie veebilehel vormi, kogume andmed, mille ise esitad: nimi, e-posti aadress, telefoninumber ja sinu sõnumi sisu.',
+        body: 'Kui täidad meie veebilehel vormi, kogume andmed, mille ise esitad: nimi, e-posti aadress, telefoninumber ja sinu sõnumi sisu. Kui tellid meie e-poest, kogume tellimuse täitmiseks sinu nime, e-posti aadressi, telefoninumbri (pakiautomaati saatmisel kohustuslik), valitud pakiautomaadi ning tellitud tooted ja hinnad. Salvestame ka, milliste müügitingimustega ja millal nõustusid. Iseteeninduse paketi ostmisel loome samade andmetega sinu iseteeninduse konto.',
       },
       {
         title: 'Milleks andmeid kasutame',
-        body: 'Kasutame andmeid ainult selleks, et sinu päringule vastata ja soovitud teenust osutada. Me ei edasta andmeid kolmandatele isikutele ega kasuta neid turunduseks.',
+        body: 'Kasutame andmeid ainult selleks, et sinu päringule vastata, tellimus täita ja soovitud teenust osutada. Me ei kasuta neid turunduseks.',
+      },
+      {
+        title: 'Õiguslik alus',
+        body: 'Tellimuse andmeid töötleme lepingu täitmiseks (isikuandmete kaitse üldmääruse art 6 lg 1 p b) ning raamatupidamisdokumentide säilitamiseks seadusest tuleneva kohustuse alusel (art 6 lg 1 p c).',
+      },
+      {
+        title: 'Maksed ja Maksekeskus',
+        body: 'Makseid vahendab Maksekeskus AS (registrikood 12268475, kaubamärk MakeCommerce). Maksmiseks suuname sind Maksekeskuse makselehele, kus valid panga või sisestad kaardi andmed. Maksekeskus töötleb makseandmeid makse teostamiseks ja rahapesu tõkestamise nõuete täitmiseks oma privaatsustingimuste alusel (makecommerce.ee). Meie ei näe ega salvesta sinu pangakonto ega kaardi andmeid. Maksekeskusele edastame ainult summa, tellimuse viite, sinu IP-aadressi (Maksekeskus nõuab seda pettuste vältimiseks) ja makselehe keele.',
+      },
+      {
+        title: 'Kellele veel andmeid edastame',
+        body: 'Tellitud kauba saatmiseks edastame Omniva-le (AS Eesti Post) saaja nime, telefoninumbri, e-posti aadressi ja valitud pakiautomaadi. Muudele kolmandatele isikutele andmeid ei edastata.',
       },
       {
         title: 'Kus andmeid hoiame',
-        body: 'Päringud salvestuvad meie Google\'i töökeskkonda (Google Sheets ja Gmail), millele on ligipääs ainult meil.',
+        body: "Veebilehe vormide kaudu saadetud päringud salvestuvad meie Google'i töökeskkonda (Google Sheets ja Gmail). Tellimused ja iseteeninduse andmed hoitakse meie serveris Amazon Web Servicesi andmekeskuses Stockholmis (Euroopa Liit). Ligipääs on ainult meil.",
       },
       {
         title: 'Kui kaua andmeid säilitame',
-        body: 'Säilitame andmeid nii kaua, kui on vajalik sinu päringuga tegelemiseks, või kuni palud need kustutada.',
+        body: 'Päringute andmeid säilitame nii kaua, kui on vajalik sinu päringuga tegelemiseks, või kuni palud need kustutada. Iseteeninduse kaudu saadetud tutvumiskõne ja tseremoonia päringud kustutatakse automaatselt 12 kuu möödudes. Makstud tellimusi säilitame raamatupidamise seaduse alusel 7 aastat selle aasta lõpust, mil tellimus tasuti, ning kustutame need seejärel automaatselt. Tellimused, mille eest ei makstud, kustutatakse automaatselt 30 päeva jooksul.',
       },
       {
         title: 'Sinu õigused',
-        body: "Sul on igal ajal õigus küsida, milliseid andmeid me sinu kohta hoiame, ning paluda nende parandamist või kustutamist. Kirjuta selleks aadressile info{'@'}tahistadeselu.ee.",
+        body: "Sul on igal ajal õigus küsida, milliseid andmeid me sinu kohta hoiame, ning paluda nende parandamist või kustutamist. Kirjuta selleks aadressile info{'@'}tahistadeselu.ee. Kui leiad, et rikume sinu õigusi, võid pöörduda Andmekaitse Inspektsiooni poole (www.aki.ee).",
       },
       {
         title: 'Küpsised',

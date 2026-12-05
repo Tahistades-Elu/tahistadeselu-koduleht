@@ -68,6 +68,12 @@
           >
             {{ $t('privacy.footerLink') }}
           </NuxtLink>
+          <a
+            :href="termsHref()"
+            class="text-stone-600 text-xs tracking-wide hover:text-stone-400 transition-colors"
+          >
+            {{ $t('footer.termsLink') }}
+          </a>
           <p class="text-stone-600 text-xs tracking-wide">
             {{ $t('footer.country') }}
           </p>
@@ -81,7 +87,7 @@
 const localePath = useLocalePath()
 
 // The shop appears once the portal's checkout is open (see useCatalogue).
-const { shopOpen } = useCatalogue()
+const { shopOpen, termsHref } = useCatalogue()
 const links = [
   { to: '/meist', key: 'nav.meist' },
   { to: '/teenused', key: 'nav.teenused' },

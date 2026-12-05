@@ -343,6 +343,7 @@ export default {
     },
   },
   footer: {
+    termsLink: 'Terms of sale',
     tagline: '"Life deserves celebration."',
     contactLabel: 'Contact',
     pagesLabel: 'Pages',
@@ -357,7 +358,7 @@ export default {
     },
     eyebrow: 'Privacy',
     title: 'Privacy policy',
-    intro: 'We handle your data with care and collect only what is needed to get in touch with you.',
+    intro: 'We handle your data with care and collect only what is needed to stay in touch with you and fulfil your order.',
     sections: [
       {
         title: 'Data controller',
@@ -365,23 +366,35 @@ export default {
       },
       {
         title: 'What data we collect',
-        body: 'When you fill in a form on our website, we collect the data you provide yourself: your name, email address, phone number, and the content of your message.',
+        body: 'When you fill in a form on our website, we collect what you give us: your name, email address, phone number and your message. When you order from our shop, we collect what is needed to fulfil the order: your name, email address, a phone number (required for delivery to a parcel machine), the parcel machine you chose, and the items and prices. We also record which terms of sale you accepted and when. Buying the self-service package creates your self-service portal account from the same details.',
       },
       {
         title: 'How we use it',
-        body: 'We use your data only to reply to your enquiry and provide the requested service. We do not share it with third parties or use it for marketing.',
+        body: 'Only to answer your enquiry, fulfil your order and provide the service you asked for. We do not use it for marketing.',
+      },
+      {
+        title: 'Legal basis',
+        body: 'Order data is processed to perform the contract (GDPR Art. 6(1)(b)) and kept to meet the legal obligation to keep accounting records (Art. 6(1)(c)).',
+      },
+      {
+        title: 'Payments and Maksekeskus',
+        body: "Payments are processed by Maksekeskus AS (registry code 12268475, trading as MakeCommerce). To pay, you are taken to Maksekeskus's payment page, where you choose your bank or enter your card details. Maksekeskus processes payment data to carry out the payment and to meet anti-money-laundering requirements, under its own privacy terms (makecommerce.ee). We never see or store your bank account or card details. We give Maksekeskus only the amount, an order reference, your IP address (which Maksekeskus requires for fraud prevention) and the language of the payment page.",
+      },
+      {
+        title: 'Who else we share it with',
+        body: "To send your order, we give Omniva (AS Eesti Post) the recipient's name, phone number and email address, and the chosen parcel machine. Nobody else receives your data.",
       },
       {
         title: 'Where it is stored',
-        body: 'Enquiries are stored in our Google workspace (Google Sheets and Gmail), which only we can access.',
+        body: "Enquiries sent through the website's forms are stored in our Google workspace (Google Sheets and Gmail). Orders and self-service data are kept on our server in an Amazon Web Services data centre in Stockholm (European Union). Only we have access.",
       },
       {
         title: 'How long we keep it',
-        body: 'We keep your data for as long as needed to handle your enquiry, or until you ask us to delete it.',
+        body: 'Enquiries: as long as needed to deal with them, or until you ask us to delete them. Introductory-call and ceremony requests sent through the self-service site are deleted automatically after 12 months. Paid orders: 7 years from the end of the year in which they were paid, as the Accounting Act requires, then deleted automatically. Orders that were never paid are deleted automatically within 30 days.',
       },
       {
         title: 'Your rights',
-        body: "You can ask at any time what data we hold about you, and request that it be corrected or deleted. Just write to info{'@'}tahistadeselu.ee.",
+        body: "You can ask at any time what data we hold about you, and request that it be corrected or deleted. Just write to info{'@'}tahistadeselu.ee. If you believe we are infringing your rights, you can contact the Estonian Data Protection Inspectorate (www.aki.ee).",
       },
       {
         title: 'Cookies',
