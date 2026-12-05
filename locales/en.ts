@@ -382,7 +382,7 @@ export default {
       },
       {
         title: 'Who else we share it with',
-        body: "Besides Maksekeskus, our processors are Google (email and the website's forms) and Amazon Web Services (our server). Accounting records may be shown to our accountant. Nobody else receives your data, and we never sell it.",
+        body: "Besides Maksekeskus, our processors are Google (email and the website's forms) and Amazon Web Services (our server). Nobody else receives your data, and we never sell it.",
       },
       {
         title: 'Where it is stored',
