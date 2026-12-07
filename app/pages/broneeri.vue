@@ -206,8 +206,14 @@ const form = reactive({
   website: '',
 })
 
+// When the form appeared, for the spam check in Code.gs: a person takes more
+// than a few seconds to fill it in; a bot posting straight to the script sends
+// no time at all.
+let openedAt = 0
+
 // Pre-select on the client only, so prerendered HTML matches initial hydration
 onMounted(() => {
+  openedAt = Date.now()
   const type = route.query.type
   if (type === 'meeting' || type === 'plan' || type === 'organize') form.tseremoonia = type
   const pkg = route.query.package
@@ -252,6 +258,7 @@ async function submit() {
         kuupaev,
         lisainfo: form.lisainfo,
         website: form.website,
+        t: openedAt ? Date.now() - openedAt : 0,
       }),
     })
     const json = await res.json()

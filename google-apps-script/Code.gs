@@ -7,6 +7,8 @@
 var NOTIFICATION_EMAIL = 'info@tahistadeselu.ee';
 var SHEET_NAME         = 'Päringud';               // ← sheet tab name
 var ID_SEED            = 1263;                     // ← first ID will be TE-1264
+var SPAM_SHEET_NAME    = 'Spam';                   // ← suspected spam lands here, no email
+var MIN_FILL_MS        = 3000;                     // ← faster than this is not a person
 // ────────────────────────────────────────────────────────────
 
 
@@ -29,6 +31,14 @@ function doPost(e) {
       return respond({ success: true });
     }
 
+    // Suspected spam is kept, not dropped — in its own tab, with no email —
+    // so a real person caught by mistake can still be found and answered.
+    var spamReason = spamCheck(data);
+    if (spamReason) {
+      appendToSpamSheet(data, spamReason);
+      return respond({ success: true });
+    }
+
     var requestId = nextRequestId();
 
     appendToSheet(data, requestId);
@@ -48,6 +58,49 @@ function doPost(e) {
  */
 function doGet(e) {
   return respond({ success: true, message: 'Tähistades Elu API is running' });
+}
+
+
+// ── Spam ─────────────────────────────────────────────────────
+
+/**
+ * Why this looks like a bot, or '' if it looks like a person.
+ *
+ * The website sends "t": how many milliseconds the form was open. Bots that
+ * post straight to this script's address (it is visible in the site's code)
+ * send none; bots that fill the form in send it almost at once. Links are the
+ * other tell: people asking about a ceremony do not paste URLs into their
+ * name, and rarely more than one into a message.
+ */
+function spamCheck(data) {
+  var t = Number(data.t);
+  if (!t) return 'no fill time (posted directly)';
+  if (t < MIN_FILL_MS) return 'filled in ' + t + ' ms';
+  var link = /(https?:\/\/|www\.)/gi;
+  if (link.test(String(data.nimi || ''))) return 'link in name';
+  var message = String(data.sonum || data.lisainfo || '');
+  var links = message.match(link) || [];
+  if (links.length >= 2) return links.length + ' links in message';
+  return '';
+}
+
+function appendToSpamSheet(data, reason) {
+  var ss    = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SPAM_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SPAM_SHEET_NAME);
+    sheet.appendRow(['Timestamp', 'Põhjus', 'Tüüp', 'Nimi', 'Email', 'Tel nr', 'Sõnum']);
+    sheet.setFrozenRows(1);
+  }
+  sheet.appendRow([
+    Utilities.formatDate(new Date(), 'Europe/Tallinn', 'dd.MM.yyyy HH:mm:ss'),
+    reason,
+    typeLabel(data.type),
+    asText(String(data.nimi || '').slice(0, 200)),
+    asText(String(data.epost || '').slice(0, 200)),
+    asText(String(data.telefon || '').slice(0, 50)),
+    asText(String(data.sonum || data.lisainfo || '').slice(0, 2000))
+  ]);
 }
 
 

@@ -151,6 +151,12 @@ const form = reactive({
 
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
 
+// When the form appeared, for the spam check in Code.gs: a person takes more
+// than a few seconds to fill it in; a bot posting straight to the script sends
+// no time at all.
+let openedAt = 0
+onMounted(() => { openedAt = Date.now() })
+
 async function submit() {
   // Honeypot filled → bot; pretend success without sending
   if (form.website) {
@@ -167,7 +173,7 @@ async function submit() {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type: 'kontakt', ...form }),
+      body: JSON.stringify({ type: 'kontakt', ...form, t: openedAt ? Date.now() - openedAt : 0 }),
     })
     const json = await res.json()
     if (!json.success) throw new Error(json.error || 'server error')
