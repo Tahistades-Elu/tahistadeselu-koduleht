@@ -32,7 +32,6 @@ jobs:
 
       - run: npm run generate
         env:
-          VITE_APPS_SCRIPT_URL: ${{ vars.APPS_SCRIPT_URL }}
           # The portal's public price feed (https://iseteenindus.tahistadeselu.ee/api/public/catalogue).
           # Set as a repo variable once production serves it; while it is empty the
           # committed snapshot in app/data/catalogue.json is used. When set, a feed that

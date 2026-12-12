@@ -48,7 +48,6 @@ Do not add portal code, portal infrastructure, or client-data handling here.
 | `app/composables/useScrollReveal.ts` | scroll-triggered reveal animation used across pages |
 | `locales/et.ts`, `locales/en.ts` | all copy — pages read from these, they don't hardcode strings |
 | `public/` | images and static assets |
-| `google-apps-script/Code.gs` | the form backend, pasted by hand into script.google.com |
 | `CNAME` | `tahistadeselu.ee` — required by GitHub Pages, don't delete it |
 
 Adding user-visible text means adding it to **both** `locales/et.ts` and
@@ -56,19 +55,23 @@ Adding user-visible text means adding it to **both** `locales/et.ts` and
 
 ## Forms
 
-`broneeri`, `kontakt` and `pood` POST JSON to a Google Apps Script web app at
-`import.meta.env.VITE_APPS_SCRIPT_URL`, which appends to a Sheet, emails a
-notification, and issues a `TE-<n>` reference.
+`broneeri` and `kontakt` POST JSON to the portal's public endpoint
+`<portal>/api/public/requests` (`app/utils/sendRequest.ts`); everything lands in
+the portal's staff tab **Päringud**, with its access log, retention (12 months,
+suspected spam 30 days) and backups. Until 2026-12-13 they went to a Google Apps
+Script and Sheet; that is gone, along with the `APPS_SCRIPT_URL` variable.
 
-- Locally the URL comes from `.env` (gitignored).
-- In CI it comes from the repo variable `APPS_SCRIPT_URL`, injected at build time.
-  It is a **repo variable, not a secret** — the URL is baked into the static bundle
-  and is public by nature, so the endpoint must stay safe to call anonymously.
-- `Code.gs` is not deployed by CI. Changing it means pasting it into the Apps Script
-  editor and redeploying the web app there.
-
-Eventually these forms move to the portal's `/api/public/booking` and
-`/api/public/contact`. Until the portal is actually serving, they stay on Apps Script.
+- **Which portal** comes from the price feed the build read
+  (`useCatalogue().requestsEndpoint()`): the staging build talks to the test
+  portal, the live build to the live one. Local dev on the committed snapshot
+  falls back to the live portal, which refuses any origin but tahistadeselu.ee —
+  so local form tests fail rather than create real rows.
+- **Which website may post** is decided by the portal (CORS, portal repo
+  `server/utils/websiteOrigins.ts`), not here.
+- **Spam**: the hidden `website` field, and `t` — how long the form was open, in
+  ms. The portal keeps anything that looks like a bot in a separate Spam list and
+  emails nobody. Keep sending `t` from any new form.
+- No secrets: the endpoint is public by design.
 
 ## Deploy
 

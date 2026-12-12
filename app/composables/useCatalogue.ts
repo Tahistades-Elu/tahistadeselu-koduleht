@@ -21,10 +21,10 @@ interface CatalogueItem {
 
 type Group = 'pre_planning' | 'ceremony' | 'shop'
 
-// The portal's codes predate this site's package ids. The booking form and
-// its Apps Script backend still speak the site's ids, so they are mapped here
-// until the codes are renamed on both sides (owner: "don't rename yet").
-const SITE_PACKAGE_ID: Record<string, string> = {
+// The portal's codes predate this site's package ids. Links and the booking
+// form still speak the site's ids, so they are mapped here until the codes are
+// renamed on both sides (owner: "don't rename yet").
+export const SITE_PACKAGE_ID: Record<string, string> = {
   basic: 'self',
   standard: 'supported',
   full: 'personal',
@@ -99,16 +99,33 @@ export function useCatalogue() {
   }
 
   /**
-   * The portal's terms of sale page. Linked from the footer at all times, not
-   * only while the shop is open: Maksekeskus checks the site for it before
-   * they switch payments on (2026-12-05). Same portal as the feed's other
-   * links, so a staging build points at the test portal.
+   * The portal this build belongs to: the one whose price feed it was built
+   * from, so a staging build talks to the test portal and the live build to
+   * the live one. Without a feed address (local dev on the committed
+   * snapshot) it is the live portal — which refuses requests from any site but
+   * tahistadeselu.ee, so local testing can never put rows in the real list.
    */
-  function termsHref(): string {
+  function portalOrigin(): string {
     const portal = shop.checkoutUrl ?? requestUrl
-    const base = portal ? new URL(portal).origin : 'https://iseteenindus.tahistadeselu.ee'
-    return `${base}/muugitingimused${lang.value === 'en' ? '?lang=en' : ''}`
+    return portal ? new URL(portal).origin : 'https://iseteenindus.tahistadeselu.ee'
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, termsHref }
+  /**
+   * The portal's terms of sale page. Linked from the footer at all times, not
+   * only while the shop is open: Maksekeskus checks the site for it before
+   * they switch payments on (2026-12-05).
+   */
+  function termsHref(): string {
+    return `${portalOrigin()}/muugitingimused${lang.value === 'en' ? '?lang=en' : ''}`
+  }
+
+  /**
+   * Where /broneeri and /kontakt send what people write (2026-12-13; until
+   * then a Google Apps Script and Sheet). Lands in the portal's Päringud.
+   */
+  function requestsEndpoint(): string {
+    return `${portalOrigin()}/api/public/requests`
+  }
+
+  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, termsHref, requestsEndpoint }
 }

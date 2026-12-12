@@ -351,6 +351,10 @@ export default {
     country: 'Estonia',
     legal: 'LSCANDLES OÜ · Registry code 16894488',
   },
+  formErrors: {
+    badEmail: 'That email address does not look right. Please check it.',
+    badPhone: 'That phone number does not look right. Please check it or leave the field empty.',
+  },
   privacy: {
     seo: {
       title: 'Privacy Policy — Tähistades Elu',
@@ -382,15 +386,15 @@ export default {
       },
       {
         title: 'Who else we share it with',
-        body: "Besides Maksekeskus, our processors are Google (email and the website's forms) and Amazon Web Services (our server). Nobody else receives your data, and we never sell it.",
+        body: "Besides Maksekeskus, our processors are Google (email) and Amazon Web Services (our server). Nobody else receives your data, and we never sell it.",
       },
       {
         title: 'Where it is stored',
-        body: "Enquiries sent through the website's forms are stored in our Google workspace (Google Sheets and Gmail). Orders and self-service data are kept on our server in an Amazon Web Services data centre in Stockholm (European Union). Only we have access.",
+        body: "Enquiries sent through the website's forms, orders and self-service data are kept on our server in an Amazon Web Services data centre in Stockholm (European Union). Emails, such as the confirmation that we received your enquiry, are sent through Google (Gmail). Only we have access.",
       },
       {
         title: 'How long we keep it',
-        body: 'Enquiries: as long as needed to deal with them, or until you ask us to delete them. Introductory-call and ceremony requests sent through the self-service site are deleted automatically after 12 months. Paid orders: 7 years from the end of the year in which they were paid, as the Accounting Act requires, then deleted automatically. Orders that were never paid are deleted automatically within 30 days.',
+        body: "Enquiries sent through the website's forms are deleted automatically after 12 months, or sooner if you ask us to delete them. Paid orders: 7 years from the end of the year in which they were paid, as the Accounting Act requires, then deleted automatically. Orders that were never paid are deleted automatically within 30 days.",
       },
       {
         title: 'Your rights',

@@ -351,6 +351,10 @@ export default {
     country: 'Eesti',
     legal: 'LSCANDLES OÜ · Registrikood 16894488',
   },
+  formErrors: {
+    badEmail: 'See e-posti aadress ei tundu õige. Palun kontrollige seda.',
+    badPhone: 'See telefoninumber ei tundu õige. Palun kontrollige seda või jätke väli tühjaks.',
+  },
   privacy: {
     seo: {
       title: 'Privaatsuspoliitika — Tähistades Elu',
@@ -382,15 +386,15 @@ export default {
       },
       {
         title: 'Kellele veel andmeid edastame',
-        body: "Lisaks Maksekeskusele kasutame volitatud töötlejatena Google'it (e-post ja veebilehe vormid) ja Amazon Web Servicesit (server). Muudele kolmandatele isikutele andmeid ei edastata ega müüda.",
+        body: "Lisaks Maksekeskusele kasutame volitatud töötlejatena Google'it (e-post) ja Amazon Web Servicesit (server). Muudele kolmandatele isikutele andmeid ei edastata ega müüda.",
       },
       {
         title: 'Kus andmeid hoiame',
-        body: "Veebilehe vormide kaudu saadetud päringud salvestuvad meie Google'i töökeskkonda (Google Sheets ja Gmail). Tellimused ja iseteeninduse andmed hoitakse meie serveris Amazon Web Servicesi andmekeskuses Stockholmis (Euroopa Liit). Ligipääs on ainult meil.",
+        body: "Veebilehe vormide kaudu saadetud päringud, tellimused ja iseteeninduse andmed hoitakse meie serveris Amazon Web Servicesi andmekeskuses Stockholmis (Euroopa Liit). E-kirjad, näiteks päringu kättesaamise kinnituse, saadame Google'i (Gmail) kaudu. Ligipääs on ainult meil.",
       },
       {
         title: 'Kui kaua andmeid säilitame',
-        body: 'Päringute andmeid säilitame nii kaua, kui on vajalik sinu päringuga tegelemiseks, või kuni palud need kustutada. Iseteeninduse kaudu saadetud tutvumiskõne ja tseremoonia päringud kustutatakse automaatselt 12 kuu möödudes. Makstud tellimusi säilitame raamatupidamise seaduse alusel 7 aastat selle aasta lõpust, mil tellimus tasuti, ning kustutame need seejärel automaatselt. Tellimused, mille eest ei makstud, kustutatakse automaatselt 30 päeva jooksul.',
+        body: 'Veebilehe vormide kaudu saadetud päringud kustutatakse automaatselt 12 kuu möödudes või varem, kui palud need kustutada. Makstud tellimusi säilitame raamatupidamise seaduse alusel 7 aastat selle aasta lõpust, mil tellimus tasuti, ning kustutame need seejärel automaatselt. Tellimused, mille eest ei makstud, kustutatakse automaatselt 30 päeva jooksul.',
       },
       {
         title: 'Sinu õigused',

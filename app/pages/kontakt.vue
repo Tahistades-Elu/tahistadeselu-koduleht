@@ -108,7 +108,7 @@
             </div>
 
             <p v-if="status === 'error'" class="text-red-400 text-xs tracking-wide">
-              {{ $t('kontakt.form.error') }}
+              {{ problem === 'failed' ? $t('kontakt.form.error') : $t(`formErrors.${problem}`) }}
             </p>
 
             <button
@@ -131,7 +131,8 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const { requestsEndpoint } = useCatalogue()
 const localePath = useLocalePath()
 
 useSeoMeta({
@@ -151,34 +152,36 @@ const form = reactive({
 
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
 
-// When the form appeared, for the spam check in Code.gs: a person takes more
-// than a few seconds to fill it in; a bot posting straight to the script sends
-// no time at all.
+// When the form appeared, for the portal's spam check: a person takes more
+// than a few seconds to fill it in; a bot posting straight to the endpoint
+// sends no time at all.
 let openedAt = 0
 onMounted(() => { openedAt = Date.now() })
 
+const problem = ref<'failed' | 'badEmail' | 'badPhone'>('failed')
+
+// Lands in the portal's Päringud as "other question".
 async function submit() {
   // Honeypot filled → bot; pretend success without sending
   if (form.website) {
     status.value = 'success'
     return
   }
-  const url = import.meta.env.VITE_APPS_SCRIPT_URL
-  if (!url || url === 'your_url_here') {
-    status.value = 'error'
-    return
-  }
   status.value = 'sending'
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type: 'kontakt', ...form, t: openedAt ? Date.now() - openedAt : 0 }),
-    })
-    const json = await res.json()
-    if (!json.success) throw new Error(json.error || 'server error')
+  const outcome = await sendRequest(requestsEndpoint(), {
+    topic: 'other',
+    channel: 'email',
+    name: form.nimi,
+    email: form.epost,
+    message: form.sonum,
+    website: form.website,
+    locale: locale.value === 'en' ? 'en' : 'et',
+    t: openedAt ? Date.now() - openedAt : 0,
+  })
+  if (outcome === 'sent') {
     status.value = 'success'
-  } catch {
+  } else {
+    problem.value = outcome
     status.value = 'error'
   }
 }

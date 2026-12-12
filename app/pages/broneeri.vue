@@ -147,7 +147,7 @@
           </div>
 
           <p v-if="status === 'error'" class="text-red-400 text-xs tracking-wide">
-            {{ $t('broneeri.form.error') }}
+            {{ problem === 'failed' ? $t('broneeri.form.error') : $t(`formErrors.${problem}`) }}
           </p>
 
           <button
@@ -169,8 +169,9 @@
 </template>
 
 <script setup lang="ts">
-const { t, tm } = useI18n()
-const { packages } = useCatalogue()
+import { SITE_PACKAGE_ID } from '~/composables/useCatalogue'
+const { t, tm, locale } = useI18n()
+const { packages, requestsEndpoint } = useCatalogue()
 const route = useRoute()
 const localePath = useLocalePath()
 
@@ -206,9 +207,9 @@ const form = reactive({
   website: '',
 })
 
-// When the form appeared, for the spam check in Code.gs: a person takes more
-// than a few seconds to fill it in; a bot posting straight to the script sends
-// no time at all.
+// When the form appeared, for the portal's spam check: a person takes more
+// than a few seconds to fill it in; a bot posting straight to the endpoint
+// sends no time at all.
 let openedAt = 0
 
 // Pre-select on the client only, so prerendered HTML matches initial hydration
@@ -222,49 +223,36 @@ onMounted(() => {
 
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
 
+// The website's choices, in the portal's terms: a first meeting or planning
+// one's own ceremony is an introductory call (with the package, if chosen);
+// arranging one for a loved one is a ceremony enquiry.
+const PORTAL_CODE = Object.fromEntries(Object.entries(SITE_PACKAGE_ID).map(([code, id]) => [id, code]))
+const problem = ref<'failed' | 'badEmail' | 'badPhone'>('failed')
+
 async function submit() {
   // Honeypot filled → bot; pretend success without sending
   if (form.website) {
     status.value = 'success'
     return
   }
-  const url = import.meta.env.VITE_APPS_SCRIPT_URL
-  if (!url || url === 'your_url_here') {
-    status.value = 'error'
-    return
-  }
   status.value = 'sending'
-  try {
-    // ISO (2026-08-12) → Estonian format (12.08.2026); range joined for the sheet/email
-    const fmt = (iso: string) => iso ? iso.split('-').reverse().join('.') : ''
-    const kuupaev = [fmt(form.kuupaevAlates), fmt(form.kuupaevKuni)].filter(Boolean).join(' – ')
-
-    // The chosen package rides along in the existing tseremoonia column, so Code.gs needs no change
-    const typeLabel = typeOptions.value.find(o => o.value === form.tseremoonia)?.label ?? form.tseremoonia
-    const packageLabel = form.tseremoonia === 'plan'
-      ? packageOptions.value.find(o => o.value === form.pakett)?.label
-      : undefined
-    const tseremoonia = packageLabel ? `${typeLabel} — ${packageLabel}` : typeLabel
-
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        type: 'broneering',
-        tseremoonia,
-        nimi: form.nimi,
-        epost: form.epost,
-        telefon: form.telefon,
-        kuupaev,
-        lisainfo: form.lisainfo,
-        website: form.website,
-        t: openedAt ? Date.now() - openedAt : 0,
-      }),
-    })
-    const json = await res.json()
-    if (!json.success) throw new Error(json.error || 'server error')
+  const outcome = await sendRequest(requestsEndpoint(), {
+    topic: form.tseremoonia === 'organize' ? 'ceremony' : 'package',
+    packageCode: form.tseremoonia === 'plan' ? PORTAL_CODE[form.pakett] : undefined,
+    name: form.nimi,
+    email: form.epost,
+    phone: form.telefon,
+    preferredFrom: form.kuupaevAlates || undefined,
+    preferredTo: form.kuupaevKuni || undefined,
+    message: form.lisainfo,
+    website: form.website,
+    locale: locale.value === 'en' ? 'en' : 'et',
+    t: openedAt ? Date.now() - openedAt : 0,
+  })
+  if (outcome === 'sent') {
     status.value = 'success'
-  } catch {
+  } else {
+    problem.value = outcome
     status.value = 'error'
   }
 }
