@@ -17,7 +17,7 @@ export async function sendRequest(endpoint: string, body: Record<string, unknown
     })
     if (res.ok) return 'sent'
     const code = await res.json().then((j) => j?.data?.code).catch(() => null)
-    if (code === 'request.badEmail' || code === 'request.emailRequired') return 'badEmail'
+    if (code === 'request.badEmail' || code === 'request.emailRequired' || code === 'request.contactRequired') return 'badEmail'
     if (code === 'request.badPhone' || code === 'request.phoneRequired') return 'badPhone'
     return 'failed'
   } catch {

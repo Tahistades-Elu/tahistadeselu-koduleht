@@ -170,7 +170,6 @@ async function submit() {
   status.value = 'sending'
   const outcome = await sendRequest(requestsEndpoint(), {
     topic: 'other',
-    channel: 'email',
     name: form.nimi,
     email: form.epost,
     message: form.sonum,
