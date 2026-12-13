@@ -11,7 +11,7 @@
           {{ status === 'success' ? $t('broneeri.form.successTitle') : $t('broneeri.title') }}
         </h1>
         <p class="mt-8 text-base text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
-          {{ status === 'success' ? $t('broneeri.form.successBody') : $t('broneeri.subtitle') }}
+          {{ status === 'success' ? sentBody : $t('broneeri.subtitle') }}
         </p>
       </div>
     </section>
@@ -234,6 +234,17 @@ const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
 // arranging one for a loved one is a ceremony enquiry.
 const PORTAL_CODE = Object.fromEntries(Object.entries(SITE_PACKAGE_ID).map(([code, id]) => [id, code]))
 const problem = ref<'failed' | 'badEmail' | 'badPhone'>('failed')
+
+// The dates are when the meeting could be; the call within a working day is to
+// agree it. Saying only "within 1 working day" after someone picked dates read
+// as if we had ignored them — so the thank-you repeats what they chose.
+const sentBody = computed(() => {
+  const fmt = (iso: string) => iso.split('-').reverse().join('.')
+  const from = form.kuupaevAlates
+  const to = form.kuupaevKuni
+  const dates = from && to ? (from === to ? fmt(from) : `${fmt(from)} – ${fmt(to)}`) : from ? fmt(from) : to ? fmt(to) : ''
+  return dates ? t('broneeri.form.successBodyDates', { dates }) : t('broneeri.form.successBody')
+})
 
 async function submit() {
   // Honeypot filled → bot; pretend success without sending
