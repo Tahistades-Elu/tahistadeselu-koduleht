@@ -3,12 +3,15 @@
     <!-- Page header -->
     <section class="pt-40 pb-20 px-6 bg-stone-50">
       <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs tracking-[0.35em] uppercase text-stone-400 mb-4">{{ $t('broneeri.eyebrow') }}</p>
+        <!-- Once sent, the header says so: "fill in the form" above a thank-you reads as if it failed -->
+        <p class="text-xs tracking-[0.35em] uppercase text-stone-400 mb-4">
+          {{ status === 'success' ? $t('broneeri.form.successEyebrow') : $t('broneeri.eyebrow') }}
+        </p>
         <h1 class="text-4xl md:text-6xl font-extralight text-stone-800 tracking-[0.08em] uppercase leading-tight">
-          {{ $t('broneeri.title') }}
+          {{ status === 'success' ? $t('broneeri.form.successTitle') : $t('broneeri.title') }}
         </h1>
         <p class="mt-8 text-base text-stone-500 font-light max-w-lg mx-auto leading-relaxed">
-          {{ $t('broneeri.subtitle') }}
+          {{ status === 'success' ? $t('broneeri.form.successBody') : $t('broneeri.subtitle') }}
         </p>
       </div>
     </section>
@@ -18,14 +21,17 @@
       <div class="max-w-xl mx-auto">
 
         <!-- Success -->
-        <div v-if="status === 'success'" class="text-center py-16">
-          <p class="text-xs tracking-[0.3em] uppercase text-stone-400 mb-4">{{ $t('broneeri.form.successEyebrow') }}</p>
-          <h2 class="text-2xl font-extralight text-stone-700 mb-6 tracking-wide">
-            {{ $t('broneeri.form.successTitle') }}
-          </h2>
-          <p class="text-stone-500 font-light text-sm leading-relaxed">
-            {{ $t('broneeri.form.successBody') }}
+        <div v-if="status === 'success'" class="text-center py-8">
+          <p class="text-xs tracking-[0.3em] uppercase text-stone-400 mb-4">{{ $t('broneeri.form.nextEyebrow') }}</p>
+          <p class="text-stone-500 font-light text-sm leading-relaxed max-w-md mx-auto">
+            {{ $t('broneeri.form.nextBody') }}
           </p>
+          <NuxtLink
+            :to="localePath('/')"
+            class="inline-block mt-10 border border-stone-800 text-stone-800 text-xs tracking-[0.25em] uppercase px-10 py-4 hover:bg-stone-800 hover:text-white transition-all duration-300"
+          >
+            {{ $t('broneeri.form.backHome') }}
+          </NuxtLink>
         </div>
 
         <form v-else class="space-y-10" @submit.prevent="submit">
@@ -251,6 +257,8 @@ async function submit() {
   })
   if (outcome === 'sent') {
     status.value = 'success'
+    // The form is long; the thank-you is in the header at the top.
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   } else {
     problem.value = outcome
     status.value = 'error'
