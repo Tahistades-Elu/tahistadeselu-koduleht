@@ -84,19 +84,10 @@ export function useCatalogue() {
     return `${shop.checkoutUrl}?${q.toString()}`
   }
 
-  // The portal's "book a free introductory call" form (owner, 2026-11-23): the
-  // larger packages and ceremonies start with a conversation. Needs no payment
-  // setup, so it is offered whenever the portal says where it is.
+  // The feed also names the portal's own request form. The site no longer
+  // links to it — every booking uses this site's /broneeri (2026-12-14) — but
+  // it still says which portal this build belongs to.
   const requestUrl = shop.requestUrl ?? null
-
-  /** Absolute link to the portal's request form, or null if the feed names none. */
-  function requestHref(what: { pakett?: string; teema?: 'tseremoonia' } = {}): string | null {
-    if (!requestUrl) return null
-    const q = new URLSearchParams(Object.entries(what).filter(([, v]) => v) as [string, string][])
-    if (lang.value === 'en') q.set('lang', 'en')
-    const qs = q.toString()
-    return qs ? `${requestUrl}?${qs}` : requestUrl
-  }
 
   /**
    * The portal this build belongs to: the one whose price feed it was built
@@ -127,5 +118,5 @@ export function useCatalogue() {
     return `${portalOrigin()}/api/public/requests`
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, termsHref, requestsEndpoint }
+  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, termsHref, requestsEndpoint }
 }
