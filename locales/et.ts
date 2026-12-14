@@ -24,7 +24,7 @@ export default {
     values: {
       personal: {
         title: 'Isiklik lähenemine',
-        body: 'Iga talitus on ainulaadne nagu inimene ise. Kuulame, mõistame ja loome täpselt selle, mida teie perekond vajab.',
+        body: 'Iga talitus on ainulaadne nagu inimene ise. Kuulame, mõistame ja loome täpselt selle, mida sinu pere vajab.',
       },
       joyful: {
         title: 'Rõõmust kantud',
@@ -32,7 +32,7 @@ export default {
       },
       fullService: {
         title: 'Kõik ühest kohast',
-        body: 'Hoolitseme kõige eest — korraldusest kuni lilledeni. Teie saate olla kohal, mitte muretseda detailide pärast.',
+        body: 'Hoolitseme kõige eest — korraldusest kuni lilledeni. Sina saad olla kohal, mitte muretseda detailide pärast.',
       },
     },
     quote: '„Ühtegi valmis lahendust ei ole – iga elu väärib oma lugu."',
@@ -45,9 +45,9 @@ export default {
     },
     howLabel: 'Kuidas see töötab',
     steps: [
-      { num: '01', title: 'Räägime', body: 'Esmane kohtumine, kus kuulame teie lugu ja mõistame, mida lähedane oleks soovinud.' },
+      { num: '01', title: 'Räägime', body: 'Esmane kohtumine, kus kuulame sinu lugu ja mõistame, mida lähedane oleks soovinud.' },
       { num: '02', title: 'Planeerime', body: 'Koos koostame täiusliku kava — igat detaili silmas pidades, et päev oleks just selline, nagu soovite.' },
-      { num: '03', title: 'Tähistame', body: 'Teie saate olla täielikult kohal — meie hoolitseme kõige eest, algusest lõpuni.' },
+      { num: '03', title: 'Tähistame', body: 'Sina saad olla täielikult kohal — meie hoolitseme kõige eest, algusest lõpuni.' },
     ],
     packagesTeaser: {
       label: 'Teenused ja hinnad',
@@ -132,8 +132,8 @@ export default {
     },
     eyebrow: 'Teenused',
     title: 'Iga elu väärib\noma lugu',
-    subtitle: 'Iga elu on erinev ning seetõttu on erinev ka iga loodud tseremoonia. Me ei paku valmis ega traditsioonilisi lahendusi. Loome koos teiega ainulaadse tseremoonia, mis peegeldab inimese elu, väärtusi ja lugu.',
-    subtitle2: 'Oleme teie kõrval kogu protsessi vältel – alates esimestest mõtetest kuni tseremoonia läbiviimiseni.',
+    subtitle: 'Iga elu on erinev ning seetõttu on erinev ka iga loodud tseremoonia. Me ei paku valmis ega traditsioonilisi lahendusi. Loome koos sinuga ainulaadse tseremoonia, mis peegeldab inimese elu, väärtusi ja lugu.',
+    subtitle2: 'Oleme sinu kõrval kogu protsessi vältel – alates esimestest mõtetest kuni tseremoonia läbiviimiseni.',
     services: {
       label: 'Kuidas saame aidata',
       items: [
@@ -155,7 +155,7 @@ export default {
           title: 'Elu tähistamise tseremoonia korraldamine',
           description: 'Kui inimene ei ole saanud oma soove ette planeerida või soovivad lähedased luua talle isikupärase hüvastijätu, aitame tseremoonia ette valmistada ning selle väärikalt ellu viia. Soovi korral võtame enda kanda kogu korraldusliku poole või aitame just nendes etappides, kus tuge kõige enam vajate.',
           listLabel: 'Millega saame abiks olla?',
-          listIntro: 'Vastavalt teie soovidele aitame leida ja koordineerida näiteks:',
+          listIntro: 'Vastavalt sinu soovidele aitame leida ja koordineerida näiteks:',
           list: [
             'sobiva tseremoonia toimumispaiga',
             'tseremoonia läbiviimise',
@@ -187,7 +187,7 @@ export default {
       // portal's price list — see app/composables/useCatalogue.ts.
       notes: [
         'Iseteeninduses saad igal ajal infot juurde lisada, kustutada või muuta.',
-        'Sinu surma korral võtab märgitud kontaktisik meiega ühendust ning saadame talle kogu Sinu poolt kirja pandud informatsiooni.',
+        'Sinu surma korral võtab märgitud kontaktisik meiega ühendust ning saadame talle kogu sinu poolt kirja pandud informatsiooni.',
       ],
     },
     pricing: {
@@ -204,7 +204,7 @@ export default {
           list: [
             'tutvume omavahel',
             'tutvustame teenuse sisu ja võimalusi',
-            'kuulame ära teie soovid ja esialgse nägemuse',
+            'kuulame ära sinu soovid ja esialgse nägemuse',
             'vastame kõikidele tekkinud küsimustele',
           ],
           notes: [],
@@ -284,7 +284,7 @@ export default {
     },
     eyebrow: 'Broneering',
     title: 'Alustame vestlusega',
-    forwarding: 'Suuname teid broneerimise vormile…',
+    forwarding: 'Suuname sind broneerimise vormile…',
     forwardingLink: 'Ava broneerimise vorm',
   },
   kontakt: {
@@ -304,17 +304,17 @@ export default {
     hoursEmergency: 'Vastame kõikidele päringutele hiljemalt 1 tööpäeva jooksul.',
     form: {
       name: 'Nimi *',
-      namePlaceholder: 'Teie nimi',
+      namePlaceholder: 'Sinu nimi',
       email: 'E-post *',
-      emailPlaceholder: "teie{'@'}email.ee",
+      emailPlaceholder: "sina{'@'}email.ee",
       message: 'Sõnum *',
       messagePlaceholder: 'Kuidas saame aidata?',
       submit: 'Saada sõnum',
       sending: 'Saatmine...',
       successEyebrow: 'Saadetud',
       successTitle: 'Täname! Vastame peagi.',
-      successBody: 'Võtame teiega ühendust esimesel võimalusel. Saatsime kinnituse ka teie e-postile.',
-      error: 'Midagi läks valesti. Palun proovige uuesti.',
+      successBody: 'Võtame sinuga ühendust esimesel võimalusel. Saatsime kinnituse ka sinu e-postile.',
+      error: 'Midagi läks valesti. Palun proovi uuesti.',
     },
   },
   footer: {
@@ -327,8 +327,8 @@ export default {
     legal: 'LSCANDLES OÜ · Registrikood 16894488',
   },
   formErrors: {
-    badEmail: 'See e-posti aadress ei tundu õige. Palun kontrollige seda.',
-    badPhone: 'See telefoninumber ei tundu õige. Palun kontrollige seda või jätke väli tühjaks.',
+    badEmail: 'See e-posti aadress ei tundu õige. Palun kontrolli seda.',
+    badPhone: 'See telefoninumber ei tundu õige. Palun kontrolli seda või jäta väli tühjaks.',
   },
   privacy: {
     seo: {
