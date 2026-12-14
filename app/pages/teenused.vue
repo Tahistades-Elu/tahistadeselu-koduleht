@@ -68,13 +68,11 @@
       </div>
     </section>
 
-    <!-- Pre-planning packages -->
+    <!-- Pricing. The three pre-planning packages are summed up in its middle
+         card; their own cards were removed from this page (owner, 2026-12-14)
+         — two sections saying the same thing confused people. They stay on
+         the home page. -->
     <section id="paketid" class="py-24 px-6 bg-stone-50 scroll-mt-16">
-      <PrePlanningPackages />
-    </section>
-
-    <!-- Pricing -->
-    <section class="py-24 px-6 bg-white">
       <div class="max-w-5xl mx-auto">
         <p class="text-xs tracking-[0.3em] uppercase text-stone-400 mb-8 text-center">
           {{ $t('teenused.pricing.label') }}
