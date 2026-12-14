@@ -164,8 +164,8 @@
               </p>
             </div>
 
-            <NuxtLink
-              :to="ctaTargets[i]"
+            <a
+              :href="ctaTargets[i]"
               :class="[
                 'mt-10 text-center text-xs tracking-[0.25em] uppercase px-6 py-4 transition-all duration-300',
                 i === 0
@@ -174,7 +174,7 @@
               ]"
             >
               {{ item.cta }}
-            </NuxtLink>
+            </a>
           </div>
         </div>
       </div>
@@ -185,7 +185,7 @@
 
 <script setup lang="ts">
 const { t, tm } = useI18n()
-const { packages, fromPrice } = useCatalogue()
+const { packages, fromPrice, bookingHref } = useCatalogue()
 const seoPrices = computed(() => ({ pre: fromPrice('pre_planning'), ceremony: fromPrice('ceremony') }))
 
 useSeoMeta({
@@ -228,13 +228,8 @@ interface PricingItem {
 const services = computed(() => tm('teenused.services.items') as ServiceItem[])
 const pricingItems = computed(() => tm('teenused.pricing.items') as PricingItem[])
 
-const localePath = useLocalePath()
 
 // Each pricing card pre-selects its matching option on the booking form
-const ctaTargets = computed(() => [
-  { path: localePath('/broneeri'), query: { type: 'meeting' } },
-  { path: localePath('/broneeri'), query: { type: 'plan' } },
-  { path: localePath('/broneeri'), query: { type: 'organize' } },
-])
+const ctaTargets = computed(() => [bookingHref('meeting'), bookingHref('plan'), bookingHref('organize')])
 
 </script>

@@ -58,12 +58,12 @@
           >
             {{ $t('home.ctaPlan') }}
           </NuxtLink>
-          <NuxtLink
-            :to="{ path: localePath('/broneeri'), query: { type: 'organize' } }"
+          <a
+            :href="bookingHref('organize')"
             class="flex items-center justify-center text-center min-h-[72px] border border-white/70 bg-white/10 backdrop-blur-sm text-white text-xs tracking-[0.18em] uppercase leading-relaxed px-8 py-4 hover:bg-white hover:text-stone-900 hover:-translate-y-0.5 transition-all duration-300"
           >
             {{ $t('home.ctaOrganize') }}
-          </NuxtLink>
+          </a>
         </div>
       </div>
 
@@ -230,14 +230,14 @@
         <h2 data-reveal data-delay="150" class="text-3xl md:text-5xl font-extralight text-white tracking-[0.04em] leading-snug mb-14">
           {{ $t('home.finalCta.title') }}
         </h2>
-        <NuxtLink
+        <a
           data-reveal
           data-delay="280"
-          :to="{ path: localePath('/broneeri'), query: { type: 'meeting' } }"
+          :href="bookingHref('meeting')"
           class="inline-block bg-white text-stone-900 text-xs tracking-[0.3em] uppercase px-12 py-4 hover:bg-stone-100 transition-colors duration-300 mb-14"
         >
           {{ $t('home.finalCta.btn') }}
-        </NuxtLink>
+        </a>
         <div data-reveal data-delay="380" class="flex items-center justify-center gap-8 text-stone-500 text-sm font-light">
           <a href="tel:+37256875675" class="hover:text-white transition-colors duration-200">+372 5687 5675</a>
           <span class="text-stone-700">—</span>
@@ -251,7 +251,7 @@
 
 <script setup lang="ts">
 const { t, tm } = useI18n()
-const { fromPrice, shopOpen, shopItems } = useCatalogue()
+const { fromPrice, shopOpen, shopItems, bookingHref } = useCatalogue()
 const localePath = useLocalePath()
 const { app: { baseURL } } = useRuntimeConfig()
 const v = (file: string) => `${baseURL}video/${file}`

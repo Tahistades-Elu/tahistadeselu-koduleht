@@ -55,8 +55,12 @@ Adding user-visible text means adding it to **both** `locales/et.ts` and
 
 ## Forms
 
-`broneeri` and `kontakt` POST JSON to the portal's public endpoint
-`<portal>/api/public/requests` (`app/utils/sendRequest.ts`); everything lands in
+**Booking** is the portal's form (`<portal>/broneeri`, owner 2026-12-14: one form,
+wherever a service is chosen). Every button links there prefilled via
+`useCatalogue().bookingHref(type, package)`; this site's `/broneeri` only forwards
+(for the menu, footer and old links). **`kontakt`** stays here and POSTs JSON to
+the portal's public endpoint `<portal>/api/public/requests`
+(`app/utils/sendRequest.ts`). Both land in
 the portal's staff tab **Päringud**, with its access log, retention (12 months,
 suspected spam 30 days) and backups. Until 2026-12-13 they went to a Google Apps
 Script and Sheet; that is gone, along with the `APPS_SCRIPT_URL` variable.

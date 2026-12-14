@@ -112,19 +112,19 @@
       <h2 class="text-2xl md:text-3xl font-extralight text-stone-700 mb-10 tracking-wide">
         {{ $t('meist.cta.title') }}
       </h2>
-      <NuxtLink
-        :to="{ path: localePath('/broneeri'), query: { type: 'meeting' } }"
+      <a
+        :href="bookingHref('meeting')"
         class="inline-block border border-stone-800 text-stone-800 text-xs tracking-[0.25em] uppercase px-8 py-3 hover:bg-stone-800 hover:text-white transition-all duration-300"
       >
         {{ $t('meist.cta.button') }}
-      </NuxtLink>
+      </a>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 const { t, tm } = useI18n()
-const localePath = useLocalePath()
+const { bookingHref } = useCatalogue()
 const { app: { baseURL } } = useRuntimeConfig()
 
 // Set to e.g. `${baseURL}images/asutaja.jpg` once the founder photo is added to public/images/

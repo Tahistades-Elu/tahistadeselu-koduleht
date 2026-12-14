@@ -127,5 +127,17 @@ export function useCatalogue() {
     return `${portalOrigin()}/api/public/requests`
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, termsHref, requestsEndpoint }
+  /**
+   * Every "book" button on the site: the portal's request form, prefilled
+   * (owner, 2026-12-14 — one form, the portal's, wherever it is chosen).
+   * A first meeting or planning one's own ceremony is an introductory call,
+   * with the package if one was picked; arranging one for a loved one is a
+   * ceremony enquiry. Falls back to this site's /broneeri, which forwards.
+   */
+  function bookingHref(type: 'meeting' | 'plan' | 'organize', pakett?: string): string {
+    const href = type === 'organize' ? requestHref({ teema: 'tseremoonia' }) : requestHref(pakett ? { pakett } : {})
+    return href ?? (lang.value === 'en' ? '/en/broneeri' : '/broneeri')
+  }
+
+  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint }
 }
