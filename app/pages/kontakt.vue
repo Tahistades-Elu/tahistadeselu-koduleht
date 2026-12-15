@@ -67,7 +67,7 @@
             </p>
           </div>
 
-          <form v-else class="space-y-10" @submit.prevent="submit">
+          <form v-else class="space-y-7" @submit.prevent="submit">
 
             <!-- Honeypot: invisible to humans, bots fill it -->
             <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
@@ -75,35 +75,35 @@
             </div>
 
             <div>
-              <label class="block text-xs tracking-[0.2em] uppercase text-stone-400 mb-3">{{ $t('kontakt.form.name') }}</label>
+              <label class="block text-[11px] tracking-[0.2em] uppercase text-stone-500 mb-2">{{ $t('kontakt.form.name') }}</label>
               <input
                 v-model="form.nimi"
                 type="text"
                 required
                 :placeholder="$t('kontakt.form.namePlaceholder')"
-                class="w-full border-b border-stone-200 bg-transparent py-3 text-stone-800 placeholder-stone-300 focus:outline-none focus:border-stone-600 transition-colors text-sm"
+                class="w-full border border-stone-300 bg-stone-50 px-4 py-3 text-stone-800 font-light placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-stone-800 focus:bg-white focus:ring-1 focus:ring-stone-800 transition-colors text-[15px]"
               />
             </div>
 
             <div>
-              <label class="block text-xs tracking-[0.2em] uppercase text-stone-400 mb-3">{{ $t('kontakt.form.email') }}</label>
+              <label class="block text-[11px] tracking-[0.2em] uppercase text-stone-500 mb-2">{{ $t('kontakt.form.email') }}</label>
               <input
                 v-model="form.epost"
                 type="email"
                 required
                 :placeholder="$t('kontakt.form.emailPlaceholder')"
-                class="w-full border-b border-stone-200 bg-transparent py-3 text-stone-800 placeholder-stone-300 focus:outline-none focus:border-stone-600 transition-colors text-sm"
+                class="w-full border border-stone-300 bg-stone-50 px-4 py-3 text-stone-800 font-light placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-stone-800 focus:bg-white focus:ring-1 focus:ring-stone-800 transition-colors text-[15px]"
               />
             </div>
 
             <div>
-              <label class="block text-xs tracking-[0.2em] uppercase text-stone-400 mb-3">{{ $t('kontakt.form.message') }}</label>
+              <label class="block text-[11px] tracking-[0.2em] uppercase text-stone-500 mb-2">{{ $t('kontakt.form.message') }}</label>
               <textarea
                 v-model="form.sonum"
                 rows="5"
                 required
                 :placeholder="$t('kontakt.form.messagePlaceholder')"
-                class="w-full border-b border-stone-200 bg-transparent py-3 text-stone-800 placeholder-stone-300 focus:outline-none focus:border-stone-600 transition-colors text-sm resize-none"
+                class="w-full border border-stone-300 bg-stone-50 px-4 py-3 text-stone-800 font-light placeholder-stone-400 hover:border-stone-400 focus:outline-none focus:border-stone-800 focus:bg-white focus:ring-1 focus:ring-stone-800 transition-colors text-[15px] resize-none"
               />
             </div>
 
@@ -114,7 +114,7 @@
             <button
               type="submit"
               :disabled="status === 'sending'"
-              class="w-full border border-stone-800 text-stone-800 text-xs tracking-[0.25em] uppercase py-4 hover:bg-stone-800 hover:text-white transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+              class="w-full border border-stone-900 bg-stone-900 text-white text-xs tracking-[0.25em] uppercase py-4 hover:bg-black transition-colors duration-300 disabled:bg-white disabled:text-stone-400 disabled:border-stone-300 disabled:cursor-not-allowed"
             >
               {{ status === 'sending' ? $t('kontakt.form.sending') : $t('kontakt.form.submit') }}
             </button>
