@@ -86,12 +86,12 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
 
-// The shop appears once the portal's checkout is open (see useCatalogue).
-const { shopOpen, termsHref } = useCatalogue()
+// The store appears once there is something in it (see useCatalogue).
+const { storeOpen, termsHref } = useCatalogue()
 const links = [
   { to: '/meist', key: 'nav.meist' },
   { to: '/teenused', key: 'nav.teenused' },
-  ...(shopOpen ? [{ to: '/pood', key: 'nav.pood' }] : []),
+  ...(storeOpen ? [{ to: '/pood', key: 'nav.pood' }] : []),
   { to: '/broneeri', key: 'nav.broneeri' },
   { to: '/kontakt', key: 'nav.kontakt' },
 ]

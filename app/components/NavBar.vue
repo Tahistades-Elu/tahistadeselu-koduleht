@@ -140,12 +140,12 @@ const menuOpen = ref(false)
 const isHome = computed(() => String(route.name ?? '').startsWith('index___'))
 const solid = computed(() => scrolled.value || !isHome.value)
 
-// The shop appears once the portal's checkout is open (see useCatalogue).
-const { shopOpen } = useCatalogue()
+// The store appears once there is something in it (see useCatalogue).
+const { storeOpen } = useCatalogue()
 const links = [
   { to: '/meist', key: 'nav.meist' },
   { to: '/teenused', key: 'nav.teenused' },
-  ...(shopOpen ? [{ to: '/pood', key: 'nav.pood' }] : []),
+  ...(storeOpen ? [{ to: '/pood', key: 'nav.pood' }] : []),
   { to: '/broneeri', key: 'nav.broneeri' },
   { to: '/kontakt', key: 'nav.kontakt' },
 ]

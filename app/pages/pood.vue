@@ -127,7 +127,7 @@
 </template>
 
 <script setup lang="ts">
-// Hidden until the portal's shop is open; ordering and paying happen in the
+// Hidden until the portal's shop is open and has items; ordering and paying happen in the
 // portal's checkout (one way to order, prices set on the server).
 definePageMeta({ middleware: 'shop-open' })
 

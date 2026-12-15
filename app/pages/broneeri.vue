@@ -31,12 +31,10 @@ const packages = computed(() => pkgList.value)
 // Site ids (self/supported/personal) and the portal's codes both work.
 const SITE_ID: Record<string, string> = { self: 'basic', supported: 'standard', personal: 'full' }
 const q = (k: string) => (typeof route.query[k] === 'string' ? (route.query[k] as string) : '')
-const wanted = q('pakett') || q('package')
-const ceremony = q('teema') === 'tseremoonia' || q('type') === 'organize'
 
 const form = reactive({
-  topic: (ceremony ? 'ceremony' : 'package') as 'package' | 'ceremony' | 'other',
-  packageCode: SITE_ID[wanted] ?? wanted,
+  topic: 'package' as 'package' | 'ceremony' | 'other',
+  packageCode: '',
   name: '',
   email: '',
   phone: '',
@@ -45,7 +43,20 @@ const form = reactive({
   message: '',
   website: '',
 })
-if (!packages.value.some((p) => p.code === form.packageCode)) form.packageCode = ''
+
+// The choice from the link is applied in the browser, after the page has
+// loaded. This page is generated once, without a query, and Vue does not fix
+// a mismatched class or checked state when it takes over static HTML — so
+// set during setup, "Küsi pakkumist" (?teema=tseremoonia) showed the package
+// tile highlighted while the form held the ceremony (owner, 2026-12-15).
+function applyQuery() {
+  const wanted = q('pakett') || q('package')
+  const code = SITE_ID[wanted] ?? wanted
+  form.topic = q('teema') === 'tseremoonia' || q('type') === 'organize' ? 'ceremony' : 'package'
+  form.packageCode = packages.value.some((p) => p.code === code) ? code : ''
+}
+onMounted(applyQuery)
+watch(() => route.query, applyQuery)
 
 const TIMES = ['morning', 'afternoon', 'evening'] as const
 

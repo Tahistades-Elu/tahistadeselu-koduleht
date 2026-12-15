@@ -71,6 +71,11 @@ export function useCatalogue() {
   // keep leading to the booking form and /pood stays hidden.
   const shop = ((catalogue as { shop?: ShopFlag }).shop ?? { open: false, checkoutUrl: null }) as ShopFlag
   const shopOpen = shop.open && !!shop.checkoutUrl
+  // The store (/pood, its nav link, the home page teaser) only once there is
+  // something in it besides the packages (owner, 2026-12-15: hidden until the
+  // book or other things exist). Untick "show on site" for an item in the
+  // portal's Seaded → Hinnakiri to take it out; the next build follows.
+  const storeOpen = shopOpen && groups.shop.items.length > 0
 
   /**
    * Absolute link into the checkout with one thing preselected, or null while
@@ -137,5 +142,5 @@ export function useCatalogue() {
     return type === 'organize' ? requestHref({ teema: 'tseremoonia' }) : requestHref(pakett ? { pakett } : {})
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint }
+  return { packages, shopItems, fromPrice, lang, shopOpen, storeOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint }
 }

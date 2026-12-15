@@ -185,7 +185,7 @@
     </section>
 
     <!-- ░░ 6. WORKBOOK TEASER ░░ (shown once the workbook can be ordered in the portal's shop) -->
-    <section v-if="shopOpen && shopItems.some(i => i.code === 'workbook')" class="py-32 px-6 bg-stone-900">
+    <section v-if="storeOpen && shopItems.some(i => i.code === 'workbook')" class="py-32 px-6 bg-stone-900">
       <div class="max-w-2xl mx-auto text-center">
         <p data-reveal class="text-xs tracking-[0.35em] uppercase text-stone-500 mb-8">
           {{ $t('home.workbookTeaser.label') }}
@@ -251,7 +251,7 @@
 
 <script setup lang="ts">
 const { t, tm } = useI18n()
-const { fromPrice, shopOpen, shopItems, bookingHref } = useCatalogue()
+const { fromPrice, storeOpen, shopItems, bookingHref } = useCatalogue()
 const localePath = useLocalePath()
 const { app: { baseURL } } = useRuntimeConfig()
 const v = (file: string) => `${baseURL}video/${file}`
