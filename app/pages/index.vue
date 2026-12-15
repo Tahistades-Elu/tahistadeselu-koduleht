@@ -94,9 +94,19 @@
       </div>
     </section>
 
-    <!-- ░░ 2b. PRE-PLANNING PACKAGES ░░ (hero "plan" CTA scrolls here) -->
+    <!-- ░░ 2b. SERVICES AND PRICES ░░ (hero "plan" CTA scrolls here). The same
+         three cards as /teenused (owner, 2026-12-15); until then this page had
+         the three package cards and a price teaser without buttons. -->
     <section id="paketid" class="py-32 px-6 bg-stone-50 scroll-mt-16">
-      <PrePlanningPackages />
+      <PricingCards />
+      <div class="mt-16 text-center">
+        <NuxtLink
+          :to="localePath('/teenused')"
+          class="inline-block border border-stone-800 text-stone-800 text-xs tracking-[0.25em] uppercase px-8 py-3 hover:bg-stone-800 hover:text-white transition-all duration-300"
+        >
+          {{ $t('home.packagesTeaser.link') }} →
+        </NuxtLink>
+      </div>
     </section>
 
     <!-- ░░ 3. WHAT WE DO — value props ░░ -->
@@ -143,43 +153,6 @@
             <h3 class="text-sm tracking-[0.2em] uppercase text-stone-800 font-light">{{ step.title }}</h3>
             <p class="text-stone-500 font-light text-sm leading-relaxed">{{ step.body }}</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ░░ 5. PACKAGES TEASER ░░ -->
-    <section class="py-32 px-6 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-20">
-          <p data-reveal class="text-xs tracking-[0.35em] uppercase text-stone-400 mb-4">
-            {{ $t('home.packagesTeaser.label') }}
-          </p>
-          <h2 data-reveal data-delay="150" class="text-3xl md:text-5xl font-extralight text-stone-800 tracking-[0.04em]">
-            {{ $t('home.packagesTeaser.title') }}
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div
-            v-for="(item, i) in pricingTeasers"
-            :key="i"
-            data-reveal
-            :data-delay="i * 130"
-            class="flex flex-col border border-stone-200 p-10 group hover:border-stone-500 transition-colors duration-300 cursor-default"
-          >
-            <h3 class="text-lg tracking-[0.08em] uppercase font-light text-stone-800 mb-8 flex-1">{{ item.title }}</h3>
-            <p class="text-3xl font-extralight text-stone-700 tracking-wide">{{ item.price }}</p>
-            <p v-if="item.priceNote" class="text-xs tracking-[0.15em] uppercase text-stone-400 mt-2">{{ item.priceNote }}</p>
-          </div>
-        </div>
-
-        <div data-reveal class="text-center">
-          <NuxtLink
-            :to="localePath('/teenused')"
-            class="inline-block border border-stone-800 text-stone-800 text-xs tracking-[0.25em] uppercase px-8 py-3 hover:bg-stone-800 hover:text-white transition-all duration-300"
-          >
-            {{ $t('home.packagesTeaser.link') }} →
-          </NuxtLink>
         </div>
       </div>
     </section>
@@ -251,7 +224,7 @@
 
 <script setup lang="ts">
 const { t, tm } = useI18n()
-const { fromPrice, storeOpen, shopItems, bookingHref } = useCatalogue()
+const { storeOpen, shopItems, bookingHref } = useCatalogue()
 const localePath = useLocalePath()
 const { app: { baseURL } } = useRuntimeConfig()
 const v = (file: string) => `${baseURL}video/${file}`
@@ -310,13 +283,4 @@ const valueProps = [
 // How it works steps (section 4)
 const steps = computed(() => tm('home.steps') as Array<{ num: string; title: string; body: string }>)
 
-// Pricing teasers (section 5) — pulls from the teenused pricing keys
-const pricingTeasers = computed(() =>
-  (tm('teenused.pricing.items') as Array<{ title: string; price?: string; priceFrom?: 'pre_planning' | 'ceremony'; priceNote?: string }>)
-    .map(item => ({
-      title: item.title,
-      price: item.priceFrom ? `${t('teenused.pricing.fromLabel')} ${fromPrice(item.priceFrom)}` : item.price,
-      priceNote: item.priceNote,
-    })),
-)
 </script>

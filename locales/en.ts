@@ -50,8 +50,6 @@ export default {
       { num: '03', title: 'We celebrate', body: 'You can be fully present — we take care of everything, from start to finish.' },
     ],
     packagesTeaser: {
-      label: 'Services & pricing',
-      title: 'Three steps, one purpose',
       link: 'View all services',
     },
     workbookTeaser: {
@@ -173,25 +171,9 @@ export default {
       closing: 'We want loved ones to be able to focus on each other on that day — not on practical arrangements.',
       motto: 'There are no ready-made solutions — every life deserves its own story.',
     },
-    prePlanning: {
-      label: 'Pre-planning',
-      title: 'I want to plan my own celebration-of-life ceremony',
-      subtitle: 'Three packages',
-      listLabel: 'The package includes:',
-      cta: 'Choose package',
-      ctaOrder: 'Order and start now',
-      ctaAskFirst: 'Or book a free introductory call first',
-      ctaCall: 'Book a free introductory call',
-      ctaCallNote: 'We talk it through first. You only pay once you decide to go ahead.',
-      // The packages themselves (names, prices, contents) come from the
-      // portal's price list — see app/composables/useCatalogue.ts.
-      notes: [
-        'In the self-service portal you can add, delete or change information at any time.',
-        'In the event of your death, your chosen contact person gets in touch with us and we send them everything you have written down.',
-      ],
-    },
     pricing: {
       label: 'Pricing',
+      quickBuy: 'Or order now: {name} · {price}',
       fromLabel: 'From',
       intro: 'Every celebration-of-life ceremony is personal. That is why the final quote is prepared according to the client\'s wishes and chosen solutions. All prices include a personal approach and thorough preparation.',
       items: [
@@ -216,7 +198,7 @@ export default {
           priceNote: '',
           description: 'Three packages — choose the one that suits you.',
           listLabel: 'Packages:',
-          // Rows come from teenused.prePlanning.packages
+          // Rows come from the portal's price list (useCatalogue)
           showPackages: true,
           list: [],
           notes: [

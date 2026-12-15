@@ -50,8 +50,6 @@ export default {
       { num: '03', title: 'Tähistame', body: 'Sina saad olla täielikult kohal — meie hoolitseme kõige eest, algusest lõpuni.' },
     ],
     packagesTeaser: {
-      label: 'Teenused ja hinnad',
-      title: 'Kolm sammu, üks eesmärk',
       link: 'Vaata kõiki teenuseid',
     },
     workbookTeaser: {
@@ -173,25 +171,9 @@ export default {
       closing: 'Soovime, et lähedased saaksid sellel päeval keskenduda üksteisele, mitte korralduslikele küsimustele.',
       motto: 'Ühtegi valmis lahendust ei ole – iga elu väärib oma lugu.',
     },
-    prePlanning: {
-      label: 'Eelplaneerimine',
-      title: 'Soovin planeerida oma elu tähistamise tseremooniat',
-      subtitle: 'Kolm paketti',
-      listLabel: 'Pakett sisaldab:',
-      cta: 'Vali pakett',
-      ctaOrder: 'Telli ja alusta kohe',
-      ctaAskFirst: 'Või broneeri enne tasuta tutvumiskõne',
-      ctaCall: 'Broneeri tasuta tutvumiskõne',
-      ctaCallNote: 'Räägime enne läbi, mida soovid. Maksad alles siis, kui otsustad jätkata.',
-      // The packages themselves (names, prices, contents) come from the
-      // portal's price list — see app/composables/useCatalogue.ts.
-      notes: [
-        'Iseteeninduses saad igal ajal infot juurde lisada, kustutada või muuta.',
-        'Sinu surma korral võtab märgitud kontaktisik meiega ühendust ning saadame talle kogu sinu poolt kirja pandud informatsiooni.',
-      ],
-    },
     pricing: {
       label: 'Hinnastamine',
+      quickBuy: 'Või telli kohe: {name} · {price}',
       fromLabel: 'Alates',
       intro: 'Iga elu tähistamise tseremoonia on personaalne. Seetõttu koostatakse lõplik hinnapakkumine vastavalt kliendi soovidele ja valitud lahendustele. Kõik hinnad sisaldavad personaalset lähenemist ning põhjalikku ettevalmistust.',
       items: [
@@ -216,7 +198,7 @@ export default {
           priceNote: '',
           description: 'Kolm paketti — vali endale sobiv.',
           listLabel: 'Paketid:',
-          // Rows come from teenused.prePlanning.packages
+          // Rows come from the portal's price list (useCatalogue)
           showPackages: true,
           list: [],
           notes: [
