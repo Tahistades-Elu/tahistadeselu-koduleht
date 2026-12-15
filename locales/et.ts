@@ -280,7 +280,7 @@ export default {
     "topicOther": "Midagi muud",
     "package": "Pakett",
     "packageUnsure": "Ma ei tea veel",
-    "buyNow": "Telli ja alusta kohe · {price}",
+    "buyNow": "Telli ja alusta kohe",
     "buyNowNote": "Maksad turvaliselt pangalingiga. Kohe pärast makset saad e-kirjaga lingi ja saad alustada – helistada pole vaja.",
     "buyOr": "Soovid enne rääkida? Jäta allpool oma kontakt – võtame sinuga ühendust.",
     "sendRequest": "Saada päring",

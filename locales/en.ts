@@ -280,7 +280,7 @@ export default {
     "topicOther": "Something else",
     "package": "Package",
     "packageUnsure": "I don't know yet",
-    "buyNow": "Order and start now · {price}",
+    "buyNow": "Order and start now",
     "buyNowNote": "Pay securely by bank link. Right after paying you get a link by email and can begin – no call needed.",
     "buyOr": "Would you rather talk first? Leave your contact below – we will get in touch.",
     "sendRequest": "Send the request",

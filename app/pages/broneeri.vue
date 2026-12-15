@@ -239,7 +239,7 @@ async function submit() {
                     <!-- A package bought online (the 49 € one): ordering is the main
                          way on, the call the alternative (owner, 2026-12-15). -->
                     <div v-if="buyHref" class="buy">
-                      <a :href="buyHref" class="buy-btn">{{ t('broneeri.buyNow', { price: chosen.price }) }}</a>
+                      <a :href="buyHref" class="buy-btn">{{ t('broneeri.buyNow') }}</a>
                       <p class="buy-note">{{ t('broneeri.buyNowNote') }}</p>
                       <p class="buy-or">{{ t('broneeri.buyOr') }}</p>
                     </div>
