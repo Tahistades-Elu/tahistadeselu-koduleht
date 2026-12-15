@@ -181,11 +181,6 @@ async function submit() {
         <p class="eyebrow">{{ t('broneeri.eyebrow') }}</p>
         <h1>{{ form.topic === 'ceremony' ? t('broneeri.titleCeremony') : t('broneeri.title') }}</h1>
         <p class="lead">{{ form.topic === 'ceremony' ? t('broneeri.introCeremony') : t('broneeri.intro') }}</p>
-        <ol class="how">
-          <li>{{ t('broneeri.how1') }}</li>
-          <li>{{ form.topic === 'ceremony' ? t('broneeri.how2Ceremony') : t('broneeri.how2') }}</li>
-          <li>{{ form.topic === 'ceremony' ? t('broneeri.how3Ceremony') : t('broneeri.how3') }}</li>
-        </ol>
         <p class="call-instead">
           {{ t('broneeri.callInstead') }} <a href="tel:+37256875675">+372 5687 5675</a>
         </p>
@@ -253,6 +248,15 @@ async function submit() {
 
             </div>
           </div>
+
+          <!-- What happens next, under the choice it depends on (owner,
+               2026-12-15): the steps change with the topic, so they read as
+               the answer to it rather than as a header. -->
+          <ol class="how">
+            <li>{{ t('broneeri.how1') }}</li>
+            <li>{{ form.topic === 'ceremony' ? t('broneeri.how2Ceremony') : t('broneeri.how2') }}</li>
+            <li>{{ form.topic === 'ceremony' ? t('broneeri.how3Ceremony') : t('broneeri.how3') }}</li>
+          </ol>
         </section>
 
         <!-- 02 — who and how -->
@@ -360,7 +364,7 @@ async function submit() {
 .lead { margin: 1.25rem auto 0; max-width: 30rem; color: var(--ink-3); }
 /* How it works: three short steps in a row, numbered like the site's cards */
 .how {
-  list-style: none; counter-reset: how; padding: 0; margin: 2rem 0 0;
+  list-style: none; counter-reset: how; padding: 0; margin: 1.75rem 0 0;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; text-align: left;
 }
 .how li { counter-increment: how; font-size: 13px; color: var(--ink-3); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 0.75rem; }
@@ -368,7 +372,7 @@ async function submit() {
 /* On a phone: a short vertical timeline, number in a ring, a thin line
    joining the three — read top to bottom like the form itself. */
 @media (max-width: 36rem) {
-  .how { grid-template-columns: 1fr; gap: 0; max-width: 22rem; margin-left: auto; margin-right: auto; }
+  .how { grid-template-columns: 1fr; gap: 0; }
   .how li { position: relative; border-top: 0; padding: 0 0 1.1rem 2.75rem; min-height: 2rem; }
   .how li::before {
     position: absolute; left: 0; top: -2px; width: 1.9rem; height: 1.9rem; margin: 0; border-radius: 50%;
@@ -379,7 +383,7 @@ async function submit() {
     content: ''; position: absolute; left: calc(0.95rem - 0.5px); top: 1.9rem; bottom: 0; width: 1px; background: var(--line);
   }
 }
-.call-instead { margin: 2rem 0 0; color: var(--ink-3); font-size: 14px; }
+.call-instead { margin: 1.5rem 0 0; color: var(--ink-3); font-size: 14px; }
 .call-instead a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); font-weight: 400; }
 
 /* Steps */
