@@ -50,7 +50,7 @@ export default {
       { num: '03', title: 'Tähistame', body: 'Sina saad olla täielikult kohal — meie hoolitseme kõige eest, algusest lõpuni.' },
     ],
     packagesTeaser: {
-      link: 'Vaata kõiki teenuseid',
+      link: 'Loe teenuste kohta lähemalt',
     },
     workbookTeaser: {
       label: 'Päevik',

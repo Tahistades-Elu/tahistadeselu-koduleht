@@ -50,7 +50,7 @@ export default {
       { num: '03', title: 'We celebrate', body: 'You can be fully present — we take care of everything, from start to finish.' },
     ],
     packagesTeaser: {
-      link: 'View all services',
+      link: 'Read more about our services',
     },
     workbookTeaser: {
       label: 'Workbook',
