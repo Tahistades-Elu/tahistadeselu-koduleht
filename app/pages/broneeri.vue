@@ -79,6 +79,8 @@ const TOPICS = [
 ] as const
 const chosen = computed(() => packages.value.find((p) => p.code === form.packageCode) ?? null)
 const buyHref = computed(() => (chosen.value?.orderOnline ? checkoutHref({ pakett: chosen.value.code }) : null))
+// While that package is chosen, sending the form is the secondary choice.
+const buyFirst = computed(() => form.topic === 'package' && !!buyHref.value)
 
 // The package slider. The three packages are steps up the same ladder, so
 // they sit side by side on one track with a marker that glides between them,
@@ -234,10 +236,13 @@ async function submit() {
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{{ f }}
                       </li>
                     </ul>
-                    <p v-if="buyHref" class="buy">
-                      {{ t('broneeri.canBuyOnline') }}
-                      <a :href="buyHref">{{ t('broneeri.buyOnline') }} →</a>
-                    </p>
+                    <!-- A package bought online (the 49 € one): ordering is the main
+                         way on, the call the alternative (owner, 2026-12-15). -->
+                    <div v-if="buyHref" class="buy">
+                      <a :href="buyHref" class="buy-btn">{{ t('broneeri.buyNow', { price: chosen.price }) }}</a>
+                      <p class="buy-note">{{ t('broneeri.buyNowNote') }}</p>
+                      <p class="buy-or">{{ t('broneeri.buyOr') }}</p>
+                    </div>
                   </article>
                   <article v-else key="unsure" class="card unsure">
                     <h3>{{ t('broneeri.unsureTitle') }}</h3>
@@ -333,8 +338,8 @@ async function submit() {
         <div class="finish">
           <p class="summary" :class="{ ready }" aria-live="polite">{{ summary }}</p>
           <p v-if="problem" class="error" role="alert">{{ problem }}</p>
-          <button type="submit" class="send" :class="{ ready }" :disabled="!ready || busy">
-            {{ busy ? t('broneeri.sending') : t('broneeri.send') }}
+          <button type="submit" class="send" :class="{ ready, quiet: buyFirst }" :disabled="!ready || busy">
+            {{ busy ? t('broneeri.sending') : buyFirst ? t('broneeri.sendRequest') : t('broneeri.send') }}
           </button>
           <p class="hint center">{{ t('broneeri.nothingPaid') }}</p>
         </div>
@@ -469,8 +474,15 @@ async function submit() {
 .perks { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.45rem; }
 .perks li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 14px; color: var(--ink-2); animation: rise 0.4s ease both; }
 .perks svg { flex: none; width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.buy { margin: 1rem 0 0; font-size: 13px; color: var(--ink-3); }
-.buy a { color: var(--ink); font-weight: 400; }
+.buy { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--soft-2); }
+.buy-btn {
+  display: block; text-align: center; padding: 1rem; background: var(--ink); color: #fff; text-decoration: none;
+  font-size: 12px; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; transition: background-color 0.3s;
+}
+.buy-btn:hover { background: #000; }
+.buy-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.buy-note { margin: 0.75rem 0 0; font-size: 13px; color: var(--ink-3); text-align: center; }
+.buy-or { margin: 1rem 0 0; font-size: 13px; color: var(--ink-4); text-align: center; }
 .card.unsure { background: var(--soft); border-style: dashed; text-align: center; }
 .slide-next-enter-active, .slide-next-leave-active, .slide-prev-enter-active, .slide-prev-leave-active { transition: opacity 0.22s ease, transform 0.22s ease; }
 .slide-next-enter-from, .slide-prev-leave-to { opacity: 0; transform: translateX(24px); }
@@ -542,6 +554,10 @@ async function submit() {
 }
 @keyframes shine { to { transform: translateX(100%); } }
 .send.ready:hover:not(:disabled) { background: #000; }
+/* Secondary while the package can be bought straight away (see .buy). */
+.send.ready.quiet { background: transparent; color: var(--ink); }
+.send.ready.quiet::after { content: none; }
+.send.ready.quiet:hover:not(:disabled) { background: var(--soft-2); }
 .error { text-align: center; font-size: 14px; }
 .contact { margin-top: 3rem; }
 
