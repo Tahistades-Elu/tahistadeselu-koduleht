@@ -84,18 +84,18 @@ export function useCatalogue() {
     return `${shop.checkoutUrl}?${q.toString()}`
   }
 
-  // The portal's "book a free introductory call" form (owner, 2026-11-23): the
-  // larger packages and ceremonies start with a conversation. Needs no payment
-  // setup, so it is offered whenever the portal says where it is.
+  // The "book a free introductory call" form (owner, 2026-11-23: the larger
+  // packages and ceremonies start with a conversation). It lives on this site
+  // at /broneeri (owner, 2026-12-15 — until then it was the portal's page) and
+  // posts to the portal's Päringud.
   const requestUrl = shop.requestUrl ?? null
 
-  /** Absolute link to the portal's request form, or null if the feed names none. */
-  function requestHref(what: { pakett?: string; teema?: 'tseremoonia' } = {}): string | null {
-    if (!requestUrl) return null
+  /** This site's booking form, prefilled with a package or the ceremony topic. */
+  function requestHref(what: { pakett?: string; teema?: 'tseremoonia' } = {}): string {
     const q = new URLSearchParams(Object.entries(what).filter(([, v]) => v) as [string, string][])
-    if (lang.value === 'en') q.set('lang', 'en')
     const qs = q.toString()
-    return qs ? `${requestUrl}?${qs}` : requestUrl
+    const base = lang.value === 'en' ? '/en/broneeri' : '/broneeri'
+    return qs ? `${base}?${qs}` : base
   }
 
   /**
@@ -128,15 +128,13 @@ export function useCatalogue() {
   }
 
   /**
-   * Every "book" button on the site: the portal's request form, prefilled
-   * (owner, 2026-12-14 — one form, the portal's, wherever it is chosen).
-   * A first meeting or planning one's own ceremony is an introductory call,
-   * with the package if one was picked; arranging one for a loved one is a
-   * ceremony enquiry. Falls back to this site's /broneeri, which forwards.
+   * Every "book" button on the site: the booking form, prefilled. A first
+   * meeting or planning one's own ceremony is an introductory call, with the
+   * package if one was picked; arranging one for a loved one is a ceremony
+   * enquiry.
    */
   function bookingHref(type: 'meeting' | 'plan' | 'organize', pakett?: string): string {
-    const href = type === 'organize' ? requestHref({ teema: 'tseremoonia' }) : requestHref(pakett ? { pakett } : {})
-    return href ?? (lang.value === 'en' ? '/en/broneeri' : '/broneeri')
+    return type === 'organize' ? requestHref({ teema: 'tseremoonia' }) : requestHref(pakett ? { pakett } : {})
   }
 
   return { packages, shopItems, fromPrice, lang, shopOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint }
