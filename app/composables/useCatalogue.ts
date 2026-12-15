@@ -142,5 +142,5 @@ export function useCatalogue() {
     return type === 'organize' ? requestHref({ teema: 'tseremoonia' }) : requestHref(pakett ? { pakett } : {})
   }
 
-  return { packages, shopItems, fromPrice, lang, shopOpen, storeOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint }
+  return { packages, shopItems, fromPrice, lang, shopOpen, storeOpen, checkoutHref, requestHref, bookingHref, termsHref, requestsEndpoint, portalOrigin }
 }

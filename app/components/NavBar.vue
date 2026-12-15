@@ -140,8 +140,9 @@ const menuOpen = ref(false)
 const isHome = computed(() => String(route.name ?? '').startsWith('index___'))
 const solid = computed(() => scrolled.value || !isHome.value)
 
+const { storeOpen, portalOrigin } = useCatalogue()
+
 // The store appears once there is something in it (see useCatalogue).
-const { storeOpen } = useCatalogue()
 const links = [
   { to: '/meist', key: 'nav.meist' },
   { to: '/teenused', key: 'nav.teenused' },
@@ -151,8 +152,10 @@ const links = [
 ]
 
 // Self-service portal runs on its own server, not GitHub Pages — a plain absolute
-// link so neither the router nor the i18n /en prefix touches it
-const portalUrl = 'https://iseteenindus.tahistadeselu.ee'
+// link so neither the router nor the i18n /en prefix touches it. The portal
+// this build belongs to (owner, 2026-12-15: the test site's button went to the
+// live portal, which looked like being signed out of the test one).
+const portalUrl = portalOrigin()
 
 onMounted(() => {
   const onScroll = () => { scrolled.value = window.scrollY > 60 }
