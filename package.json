@@ -5,6 +5,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
+    "dev:local": "node scripts/fetch-catalogue.mjs --local && LOCAL_CATALOGUE=1 nuxt dev --port 3001",
     "generate": "node scripts/fetch-catalogue.mjs && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",

@@ -1,3 +1,13 @@
+import { fileURLToPath } from 'node:url'
+
+// `npm run dev:local` (owner, 2026-12-16): the site reads the LOCAL portal's
+// price feed, fetched into .data/ by scripts/fetch-catalogue.mjs --local, so
+// its links, checkout and forms lead to the local portal. Never for a build
+// or generate: a published site always reads the committed or fetched
+// app/data/catalogue.json.
+const building = process.argv.some((a) => a === 'build' || a === 'generate')
+const catalogue = process.env.LOCAL_CATALOGUE && !building ? './.data/catalogue.local.json' : './app/data/catalogue.json'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -14,6 +24,10 @@ export default defineNuxtConfig({
   },
 
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
+
+  alias: {
+    '#catalogue': fileURLToPath(new URL(catalogue, import.meta.url)),
+  },
 
   i18n: {
     baseUrl: 'https://tahistadeselu.ee',

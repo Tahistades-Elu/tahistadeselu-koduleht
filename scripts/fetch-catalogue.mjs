@@ -8,13 +8,25 @@
 //                                 broken feed can never publish blank or wrong
 //                                 prices — the live site simply stays as it was.
 //   PORTAL_CATALOGUE_URL unset -> keep the committed snapshot (local dev).
+//   --local                    -> fetch the LOCAL portal's feed (LOCAL_PORTAL,
+//                                 default http://localhost:3000) into
+//                                 .data/catalogue.local.json, which only
+//                                 `npm run dev:local` reads (owner, 2026-12-16:
+//                                 test the whole system on one machine). The
+//                                 committed snapshot is never touched.
 //
 // No secrets: the feed is public, and so is everything it says.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const out = fileURLToPath(new URL('../app/data/catalogue.json', import.meta.url))
-const url = process.env.PORTAL_CATALOGUE_URL
+const local = process.argv.includes('--local')
+const out = fileURLToPath(new URL(local ? '../.data/catalogue.local.json' : '../app/data/catalogue.json', import.meta.url))
+const url = local
+  ? `${(process.env.LOCAL_PORTAL || 'http://localhost:3000').replace(/\/+$/, '')}/api/public/catalogue`
+  : process.env.PORTAL_CATALOGUE_URL
+// A local portal has a plain-http address; anything published needs https.
+const scheme = local ? 'https?' : 'https'
 
 const GROUPS = ['pre_planning', 'ceremony', 'shop']
 
@@ -50,12 +62,12 @@ export function validate(body) {
   if (body.shop !== undefined) {
     const { open, checkoutUrl } = body.shop ?? {}
     if (typeof open !== 'boolean') return 'bad shop flag'
-    if (open && !(isText(checkoutUrl) && /^https:\/\/[^/]+\/tellimus$/.test(checkoutUrl))) return 'shop open without an https checkout address'
+    if (open && !(isText(checkoutUrl) && new RegExp(`^${scheme}://[^/]+/tellimus$`).test(checkoutUrl))) return 'shop open without an https checkout address'
     if (!open && checkoutUrl !== null) return 'shop closed but has a checkout address'
     // The "book a free introductory call" form (2026-11-23). Optional; when
     // present it must be the portal's https /broneeri, nothing else.
     const { requestUrl } = body.shop ?? {}
-    if (requestUrl !== undefined && requestUrl !== null && !(isText(requestUrl) && /^https:\/\/[^/]+\/broneeri$/.test(requestUrl))) {
+    if (requestUrl !== undefined && requestUrl !== null && !(isText(requestUrl) && new RegExp(`^${scheme}://[^/]+/broneeri$`).test(requestUrl))) {
       return 'request form address is not an https /broneeri'
     }
   }
@@ -82,9 +94,10 @@ try {
   if (!res.ok) fail(`${url} answered ${res.status}`)
   body = await res.json()
 } catch (e) {
-  fail(`could not read ${url}: ${e.message}`)
+  fail(`could not read ${url}: ${e.message}${local ? ' (is the local portal running?)' : ''}`)
 }
 const problem = validate(body)
 if (problem) fail(`${url}: ${problem}`)
+mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, JSON.stringify(body, null, 2) + '\n')
 console.log(`fetch-catalogue: wrote ${out} from ${url}`)

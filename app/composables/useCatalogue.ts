@@ -4,7 +4,9 @@
 // portal's public price feed when the site is built. Pages never hardcode a
 // price or a package's contents: the portal's price list (Seaded → Hinnakiri)
 // is the source, so the site and the invoice cannot disagree.
-import catalogue from '~/data/catalogue.json'
+// (#catalogue is that file, or the local portal's feed under `npm run dev:local`,
+// see nuxt.config.ts.)
+import catalogue from '#catalogue'
 
 type Lang = 'et' | 'en'
 
@@ -109,6 +111,7 @@ export function useCatalogue() {
    * the live one. Without a feed address (local dev on the committed
    * snapshot) it is the live portal — which refuses requests from any site but
    * tahistadeselu.ee, so local testing can never put rows in the real list.
+   * Under `npm run dev:local` the feed is the local portal's, so this is it.
    */
   function portalOrigin(): string {
     const portal = shop.checkoutUrl ?? requestUrl

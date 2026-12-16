@@ -70,6 +70,12 @@ Script and Sheet; that is gone, along with the `APPS_SCRIPT_URL` variable.
   portal, the live build to the live one. Local dev on the committed snapshot
   falls back to the live portal, which refuses any origin but tahistadeselu.ee —
   so local form tests fail rather than create real rows.
+- **Local, whole system** (owner, 2026-12-16): with the local portal running on
+  :3000, `npm run dev:local` fetches its feed into `.data/catalogue.local.json`
+  and serves the site on :3001 from that. The Iseteenindus button, checkout,
+  terms and forms then use the local portal, and the portal (with
+  `NUXT_PUBLIC_DEV_WEBSITE_ORIGIN=http://localhost:3001` in its `.env`) links
+  back here. `LOCAL_PORTAL=…` for another address (Tailscale). Builds ignore it.
 - **Which website may post** is decided by the portal (CORS, portal repo
   `server/utils/websiteOrigins.ts`), not here.
 - **Spam**: the hidden `website` field, and `t` — how long the form was open, in
